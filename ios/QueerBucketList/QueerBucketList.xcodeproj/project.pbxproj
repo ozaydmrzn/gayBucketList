@@ -1,0 +1,376 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01CF1960216F4212E4DCA498 /* CardData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8580C62907FBC86B696508C9 /* CardData.swift */; };
+		0D37ABC9CEF1175F24F98B25 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0CFACEE559649F1971DB078 /* CardView.swift */; };
+		10DCD3A981F9FD1B9F16B10F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 61B4E895E0D46E0EC9A1BB11 /* Assets.xcassets */; };
+		11EBB90D94406376C01EAAF4 /* ParticleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78680A33E67C3F436B3B81F7 /* ParticleView.swift */; };
+		23B9B5054BF7BAF9F2990E87 /* LivedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563F2034F30FE04E704BFBE2 /* LivedView.swift */; };
+		2F2449F7DE4DF0C6A2205E1A /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5812F1C4CF8026A11911B4DF /* DeckView.swift */; };
+		422BADB6C7F16952F77269A2 /* QueerBucketListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F2D2C5D24A5DA0F888572C8 /* QueerBucketListApp.swift */; };
+		45F52176BF9E695871408E27 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFF51229DD017B75A1353CC /* ContentView.swift */; };
+		7080D998C34F61DD2EC0BBFC /* CardArtView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6791240D3634B43CF3489190 /* CardArtView.swift */; };
+		A13F4B87AE723A8552C663BA /* DreamsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07BCD09A93831B75673C024 /* DreamsView.swift */; };
+		C65A64ECF7A8B3B89458C241 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88FADE753501F5623A829244 /* AppState.swift */; };
+		CA81FBB01B56B5BD1BAAB005 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA04C78F9C1DC95BA3A48881 /* WelcomeView.swift */; };
+		E00EA149F4C2F64D85638DAE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFB2A13CFAE527BF91E6309 /* Theme.swift */; };
+		EA4CFE0A5BDB6DFEBA4AF165 /* BucketListCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8644D693300805848499CA4 /* BucketListCard.swift */; };
+		F8B5410D34C9A5524C1AE686 /* LaterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A058867B2BD85CEBFB2A8A98 /* LaterView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0F2D2C5D24A5DA0F888572C8 /* QueerBucketListApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueerBucketListApp.swift; sourceTree = "<group>"; };
+		4CFF51229DD017B75A1353CC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		563F2034F30FE04E704BFBE2 /* LivedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivedView.swift; sourceTree = "<group>"; };
+		5812F1C4CF8026A11911B4DF /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
+		5C32544526153B68DC39247F /* QueerBucketList.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = QueerBucketList.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		61B4E895E0D46E0EC9A1BB11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6791240D3634B43CF3489190 /* CardArtView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardArtView.swift; sourceTree = "<group>"; };
+		78680A33E67C3F436B3B81F7 /* ParticleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleView.swift; sourceTree = "<group>"; };
+		7CFB2A13CFAE527BF91E6309 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8580C62907FBC86B696508C9 /* CardData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardData.swift; sourceTree = "<group>"; };
+		88FADE753501F5623A829244 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A058867B2BD85CEBFB2A8A98 /* LaterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaterView.swift; sourceTree = "<group>"; };
+		A8644D693300805848499CA4 /* BucketListCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BucketListCard.swift; sourceTree = "<group>"; };
+		BA04C78F9C1DC95BA3A48881 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		D07BCD09A93831B75673C024 /* DreamsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamsView.swift; sourceTree = "<group>"; };
+		D0CFACEE559649F1971DB078 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		68A3BB4DA69926218F189A29 = {
+			isa = PBXGroup;
+			children = (
+				83672BF725E6082714F15FDF /* QueerBucketList */,
+				E5FA1B805D81E8821603C4C4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		83672BF725E6082714F15FDF /* QueerBucketList */ = {
+			isa = PBXGroup;
+			children = (
+				88FADE753501F5623A829244 /* AppState.swift */,
+				61B4E895E0D46E0EC9A1BB11 /* Assets.xcassets */,
+				A8644D693300805848499CA4 /* BucketListCard.swift */,
+				6791240D3634B43CF3489190 /* CardArtView.swift */,
+				8580C62907FBC86B696508C9 /* CardData.swift */,
+				D0CFACEE559649F1971DB078 /* CardView.swift */,
+				4CFF51229DD017B75A1353CC /* ContentView.swift */,
+				5812F1C4CF8026A11911B4DF /* DeckView.swift */,
+				D07BCD09A93831B75673C024 /* DreamsView.swift */,
+				A058867B2BD85CEBFB2A8A98 /* LaterView.swift */,
+				563F2034F30FE04E704BFBE2 /* LivedView.swift */,
+				78680A33E67C3F436B3B81F7 /* ParticleView.swift */,
+				0F2D2C5D24A5DA0F888572C8 /* QueerBucketListApp.swift */,
+				7CFB2A13CFAE527BF91E6309 /* Theme.swift */,
+				BA04C78F9C1DC95BA3A48881 /* WelcomeView.swift */,
+			);
+			path = QueerBucketList;
+			sourceTree = "<group>";
+		};
+		E5FA1B805D81E8821603C4C4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5C32544526153B68DC39247F /* QueerBucketList.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5EB1B30B924F325C1BFCD31A /* QueerBucketList */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D8533CB801DDDE85D9CE7D0E /* Build configuration list for PBXNativeTarget "QueerBucketList" */;
+			buildPhases = (
+				5509FDCA89B9AAF4B9E4F8D0 /* Sources */,
+				1AF56E974B8DF0C56DBF4623 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QueerBucketList;
+			packageProductDependencies = (
+			);
+			productName = QueerBucketList;
+			productReference = 5C32544526153B68DC39247F /* QueerBucketList.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2E739D1A0233FD24546AA816 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					5EB1B30B924F325C1BFCD31A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7CC3EC396FF577C797C2EE21 /* Build configuration list for PBXProject "QueerBucketList" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 68A3BB4DA69926218F189A29;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5EB1B30B924F325C1BFCD31A /* QueerBucketList */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1AF56E974B8DF0C56DBF4623 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10DCD3A981F9FD1B9F16B10F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5509FDCA89B9AAF4B9E4F8D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C65A64ECF7A8B3B89458C241 /* AppState.swift in Sources */,
+				EA4CFE0A5BDB6DFEBA4AF165 /* BucketListCard.swift in Sources */,
+				7080D998C34F61DD2EC0BBFC /* CardArtView.swift in Sources */,
+				01CF1960216F4212E4DCA498 /* CardData.swift in Sources */,
+				0D37ABC9CEF1175F24F98B25 /* CardView.swift in Sources */,
+				45F52176BF9E695871408E27 /* ContentView.swift in Sources */,
+				2F2449F7DE4DF0C6A2205E1A /* DeckView.swift in Sources */,
+				A13F4B87AE723A8552C663BA /* DreamsView.swift in Sources */,
+				F8B5410D34C9A5524C1AE686 /* LaterView.swift in Sources */,
+				23B9B5054BF7BAF9F2990E87 /* LivedView.swift in Sources */,
+				11EBB90D94406376C01EAAF4 /* ParticleView.swift in Sources */,
+				422BADB6C7F16952F77269A2 /* QueerBucketListApp.swift in Sources */,
+				E00EA149F4C2F64D85638DAE /* Theme.swift in Sources */,
+				CA81FBB01B56B5BD1BAAB005 /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3A09A208359B9AE3B6FE209C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.queerbucketlist.app;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4FE78ED4001394712B877FB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Queer Bucket List";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		742418AF5048B2040EB07CAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Queer Bucket List";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7D7DC848C851E28241714A24 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.queerbucketlist.app;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7CC3EC396FF577C797C2EE21 /* Build configuration list for PBXProject "QueerBucketList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				742418AF5048B2040EB07CAE /* Debug */,
+				4FE78ED4001394712B877FB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D8533CB801DDDE85D9CE7D0E /* Build configuration list for PBXNativeTarget "QueerBucketList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D7DC848C851E28241714A24 /* Debug */,
+				3A09A208359B9AE3B6FE209C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2E739D1A0233FD24546AA816 /* Project object */;
+}

@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FAF6F1">
+  <title>Queer Bucket List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow: hidden; }
+    body {
+      font-family: 'Outfit', -apple-system, sans-serif;
+      background: #F0EBE3;
+      color: var(--text);
+      overflow: hidden;
+      height: 100dvh;
+      height: calc(var(--vh, 1vh) * 100);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; color: inherit; }
+
+    :root {
+      --bg: #FAF6F1;
+      --bg-subtle: #F5EFE6;
+      --surface: #FFFFFF;
+      --text: #1D1B18;
+      --text-secondary: #8C8377;
+      --text-tertiary: #B8AFA4;
+      --accent: #D96A4B;
+      --accent-light: #F2A48B;
+      --accent-soft: rgba(217, 106, 75, 0.08);
+      --accent-glow: rgba(217, 106, 75, 0.2);
+      --gold: #D4A24C;
+      --gold-soft: rgba(212, 162, 76, 0.1);
+      --sage: #6EAE8A;
+      --sage-soft: rgba(110, 174, 138, 0.08);
+      --border: rgba(0, 0, 0, 0.05);
+      --border-strong: rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 1px 2px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.03), 0 12px 28px rgba(0,0,0,0.05), 0 28px 56px rgba(0,0,0,0.04);
+      --radius: 28px;
+      --radius-sm: 16px;
+      --radius-xs: 10px;
+      --vh: 1vh;
+
+      --travel: #4A8EC9; --travel-soft: #EEF4FB; --travel-softer: #F5F8FC;
+      --romance: #D4728A; --romance-soft: #FDF0F3; --romance-softer: #FFF6F8;
+      --nightlife: #8E6CC9; --nightlife-soft: #F3EFF8; --nightlife-softer: #F8F5FC;
+      --milestones: #D4A24C; --milestones-soft: #FFF5E5; --milestones-softer: #FFFAF0;
+      --culture: #4CA88E; --culture-soft: #EFF8F4; --culture-softer: #F5FCF9;
+    }
+
+    /* ===== APP LAYOUT ===== */
+    #app {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto;
+      height: 100dvh;
+      height: calc(var(--vh, 1vh) * 100);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    @media (min-width: 441px) {
+      #app {
+        box-shadow: 0 0 80px rgba(0,0,0,0.06);
+      }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      padding: 14px 24px 6px;
+      padding-top: calc(env(safe-area-inset-top, 14px) + 6px);
+      text-align: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .header-star {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateY(6px);
+    }
+    .view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ===== DECK VIEW ===== */
+    .deck-view {
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+    .card-counter {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ===== CARD STACK ===== */
+    .card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 2.8 / 4.2;
+      max-height: 480px;
+      z-index: 2;
+    }
+    .card-wrapper {
+      position: absolute;
+      inset: 0;
+      perspective: 1200px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+    }
+    .card-wrapper:nth-child(2) {
+      transform: scale(0.94) translateY(12px) rotate(-1.5deg);
+      filter: brightness(0.97);
+      z-index: -1;
+    }
+    .card-wrapper:nth-child(3) {
+      transform: scale(0.88) translateY(24px) rotate(1deg);
+      filter: brightness(0.94);
+      z-index: -2;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== CARD FRONT ===== */
+    .card-front {
+      display: flex;
+      flex-direction: column;
+    }
+    .card-art {
+      position: relative;
+      flex: 1.15;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-art-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .card-art-symbol {
+      position: relative;
+      font-size: 48px;
+      opacity: 0.18;
+      z-index: 1;
+      font-weight: 300;
+      filter: blur(0.5px);
+    }
+    .card-art::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: -5%;
+      right: -5%;
+      height: 36px;
+      background: var(--surface);
+      border-radius: 50% 50% 0 0;
+      z-index: 2;
+    }
+
+    /* Card text area */
+    .card-text {
+      flex: 0.85;
+      padding: 4px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+    }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 4px 11px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cat-color);
+      background: var(--cat-soft);
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .card-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cat-color);
+    }
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .card-location {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .card-flip-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.5px;
+      opacity: 0.6;
+    }
+
+    /* ===== CARD BACK ===== */
+    .card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px 20px;
+      background: var(--cat-softer, var(--surface));
+    }
+    .card-back-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 4px 11px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cat-color);
+      background: var(--cat-soft);
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .card-back-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .card-description {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .card-divider {
+      width: 28px;
+      height: 2px;
+      background: var(--border-strong);
+      border-radius: 1px;
+      margin: 14px 0;
+    }
+    .card-tip {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-tertiary);
+      font-style: italic;
+    }
+    .card-tip-star {
+      color: var(--accent);
+      font-style: normal;
+      margin-right: 3px;
+    }
+    .card-back-location {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-top: 12px;
+    }
+    .card-back-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .card-action-btn {
+      flex: 1;
+      padding: 12px 6px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .card-action-btn:active { transform: scale(0.95); }
+    .btn-skip {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .btn-dream {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(217,106,75,0.15);
+    }
+    .btn-lived {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ===== SWIPE OVERLAYS ===== */
+    .swipe-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.12s ease;
+    }
+    .swipe-overlay-dream {
+      background: rgba(217, 106, 75, 0.06);
+      border: 2.5px solid var(--accent);
+      color: var(--accent);
+    }
+    .swipe-overlay-later {
+      background: rgba(0, 0, 0, 0.03);
+      border: 2.5px solid var(--text-tertiary);
+      color: var(--text-tertiary);
+    }
+    .swipe-overlay-lived {
+      background: rgba(110, 174, 138, 0.06);
+      border: 2.5px solid var(--sage);
+      color: var(--sage);
+    }
+
+    /* ===== SWIPE HINTS ===== */
+    .swipe-hints {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 18px;
+      padding: 0 4px;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+    .swipe-hint {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      opacity: 0.5;
+    }
+    .swipe-hint-center {
+      color: var(--sage);
+      opacity: 0.6;
+    }
+
+    /* ===== TAB BAR ===== */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px;
+      margin: 0 20px 16px;
+      margin-bottom: calc(env(safe-area-inset-bottom, 12px) + 6px);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.03);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+    }
+    .tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 9px 8px 7px;
+      border-radius: 14px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .tab svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-tertiary);
+      fill: none;
+      stroke-width: 1.6;
+      transition: all 0.3s ease;
+    }
+    .tab-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      transition: all 0.3s ease;
+    }
+    .tab.active {
+      background: var(--accent);
+      box-shadow: 0 2px 12px rgba(217, 106, 75, 0.25);
+    }
+    .tab.active svg { stroke: white; }
+    .tab.active .tab-label { color: white; }
+    .tab .tab-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 16px);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .tab.active .tab-badge { background: white; }
+    .tab .tab-badge.visible { opacity: 1; }
+
+    /* ===== LIST VIEWS ===== */
+    .list-view {
+      padding: 0 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .list-header {
+      padding: 8px 2px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+    }
+    .list-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .list-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    .list-subtitle .count {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== DREAMS GRID ===== */
+    .dreams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-bottom: 20px;
+    }
+    .dream-card {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03), 0 8px 20px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+    .dream-card:active { transform: scale(0.97); }
+    .dream-card-art {
+      height: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dream-card-art::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: -5%;
+      right: -5%;
+      height: 16px;
+      background: var(--surface);
+      border-radius: 50% 50% 0 0;
+    }
+    .dream-card-body {
+      padding: 6px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .dream-card-tag {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--cat-color);
+    }
+    .dream-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text);
+      flex: 1;
+    }
+    .dream-card-location {
+      font-size: 9px;
+      color: var(--text-tertiary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .dream-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .dream-mini-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      transition: transform 0.2s ease;
+    }
+    .dream-mini-btn:active { transform: scale(0.94); }
+    .dream-mini-btn.complete {
+      background: var(--sage);
+      color: white;
+    }
+    .dream-mini-btn.remove {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* ===== LIVED GRID ===== */
+    .lived-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+    .lived-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 4px 16px rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s ease;
+    }
+    .lived-card:active { transform: scale(0.98); }
+    .lived-stamp {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 1.5px solid rgba(110, 174, 138, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lived-stamp svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--sage);
+      fill: none;
+      stroke-width: 2.2;
+    }
+    .lived-info { flex: 1; min-width: 0; }
+    .lived-card-tag {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--cat-color);
+      margin-bottom: 4px;
+    }
+    .lived-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .lived-card-location {
+      font-size: 9.5px;
+      color: var(--text-tertiary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    /* ===== LATER LIST ===== */
+    .later-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 20px;
+    }
+    .later-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .later-item-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cat-color);
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+    .later-item-title {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+    .later-item-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .later-item-btn:active { transform: scale(0.95); }
+
+    /* ===== EMPTY STATES ===== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px;
+      gap: 10px;
+    }
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+    .empty-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .empty-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ===== PARTICLES ===== */
+    #particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float var(--duration) var(--delay) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* ===== WELCOME ===== */
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 36px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      overflow: hidden;
+    }
+    .welcome-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 35%, rgba(217,106,75,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(110,174,138,0.10) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 80%, rgba(212,162,76,0.08) 0%, transparent 50%),
+        linear-gradient(160deg, #FAF6F1, #FFF5EE, #F5F0FA, #FAF6F1);
+    }
+    .welcome-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: orb-float 8s ease-in-out infinite;
+    }
+    .welcome-orb-1 {
+      width: 200px; height: 200px;
+      background: rgba(217,106,75,0.08);
+      top: 15%; left: -10%;
+      animation-delay: 0s;
+    }
+    .welcome-orb-2 {
+      width: 160px; height: 160px;
+      background: rgba(110,174,138,0.07);
+      bottom: 20%; right: -5%;
+      animation-delay: -3s;
+    }
+    .welcome-orb-3 {
+      width: 120px; height: 120px;
+      background: rgba(212,162,76,0.06);
+      top: 50%; left: 50%;
+      animation-delay: -5s;
+    }
+    .welcome.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .welcome-icon {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 4px 24px rgba(217,106,75,0.15), 0 0 0 1px rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      z-index: 1;
+    }
+    .welcome-icon-star {
+      font-size: 26px;
+      color: var(--accent);
+    }
+    .welcome-label {
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      z-index: 1;
+    }
+    .welcome-heading {
+      position: relative;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 10px;
+      max-width: 280px;
+      z-index: 1;
+    }
+    .welcome-sub {
+      position: relative;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 44px;
+      max-width: 260px;
+      z-index: 1;
+    }
+    .welcome-btn {
+      position: relative;
+      padding: 15px 44px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 20px rgba(217,106,75,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 1;
+    }
+    .welcome-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(217,106,75,0.35);
+    }
+    .welcome-btn:active { transform: scale(0.97) translateY(0); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(250, 246, 241, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
+      padding: 28px 24px 24px;
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-overlay.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--text-secondary);
+      z-index: 5;
+      transition: background 0.2s ease;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes particle-float {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      80% { opacity: 0.6; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+    }
+    @keyframes orb-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(15px, -20px) scale(1.05); }
+      66% { transform: translate(-10px, 10px) scale(0.97); }
+    }
+    @keyframes deal-in {
+      0% {
+        opacity: 0;
+        transform: translateY(-50px) rotate(-3deg) scale(0.92);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(5px) rotate(0.3deg) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .deal-animation {
+      animation: deal-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    .list-view::-webkit-scrollbar { width: 2px; }
+    .list-view::-webkit-scrollbar-track { background: transparent; }
+    .list-view::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 2px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-height: 700px) {
+      .card-stack { max-height: 400px; }
+      .card-title { font-size: 20px; }
+    }
+    @media (max-height: 600px) {
+      .card-stack { max-height: 340px; }
+      .card-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-brand">
+        <span class="header-star">✦</span> Queer Bucket List
+      </div>
+    </header>
+
+    <div class="main">
+      <section id="deck-view" class="view deck-view active">
+        <div class="card-counter" id="card-counter"></div>
+        <div class="card-stack" id="card-stack"></div>
+        <div class="swipe-hints" id="swipe-hints">
+          <span class="swipe-hint">← later</span>
+          <span class="swipe-hint swipe-hint-center">↑ lived it</span>
+          <span class="swipe-hint">dream →</span>
+        </div>
+      </section>
+
+      <section id="dreams-view" class="view">
+        <div class="list-view">
+          <div class="list-header">
+            <h2 class="list-title">My Dreams</h2>
+            <p class="list-subtitle" id="dreams-count"></p>
+          </div>
+          <div class="dreams-grid" id="dreams-grid"></div>
+        </div>
+      </section>
+
+      <section id="lived-view" class="view">
+        <div class="list-view">
+          <div class="list-header">
+            <h2 class="list-title">Lived It</h2>
+            <p class="list-subtitle" id="lived-count"></p>
+          </div>
+          <div class="lived-grid" id="lived-grid"></div>
+        </div>
+      </section>
+
+      <section id="later-view" class="view">
+        <div class="list-view">
+          <div class="list-header">
+            <h2 class="list-title">Maybe Later</h2>
+            <p class="list-subtitle" id="later-count"></p>
+          </div>
+          <div class="later-list" id="later-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tab-bar" id="tab-bar">
+      <button class="tab active" data-view="deck-view">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="5" y="3" width="14" height="10" rx="2" opacity="0.35"/></svg>
+        <span class="tab-label">Deck</span>
+      </button>
+      <button class="tab" data-view="dreams-view">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        <span class="tab-label">Dreams</span>
+        <span class="tab-badge" id="dreams-badge"></span>
+      </button>
+      <button class="tab" data-view="lived-view">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tab-label">Lived</span>
+        <span class="tab-badge" id="lived-badge"></span>
+      </button>
+      <button class="tab" data-view="later-view">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
+        <span class="tab-label">Later</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="welcome" id="welcome">
+    <div class="welcome-bg"></div>
+    <div class="welcome-orb welcome-orb-1"></div>
+    <div class="welcome-orb welcome-orb-2"></div>
+    <div class="welcome-orb welcome-orb-3"></div>
+    <div class="welcome-icon">
+      <span class="welcome-icon-star">✦</span>
+    </div>
+    <span class="welcome-label">Queer Bucket List</span>
+    <h1 class="welcome-heading">Your dreams, one card at a time</h1>
+    <p class="welcome-sub">Swipe through experiences you never knew you needed</p>
+    <button class="welcome-btn" id="welcome-btn">Begin</button>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="particles-container"></div>
+
+  <script>
+    // ===== ART GENERATION =====
+    const artPalettes = {
+      travel: [
+        ['rgba(74,142,201,0.45)','rgba(107,181,224,0.35)','rgba(244,176,120,0.25)','#E3EEF8','#FFF2E4'],
+        ['rgba(80,160,210,0.40)','rgba(140,200,230,0.30)','rgba(250,200,150,0.20)','#E8F2FA','#FFF5EB'],
+      ],
+      romance: [
+        ['rgba(212,114,138,0.42)','rgba(240,170,185,0.32)','rgba(253,220,225,0.22)','#FFF0F4','#FDE8E0'],
+        ['rgba(220,130,150,0.38)','rgba(245,185,195,0.28)','rgba(255,210,220,0.20)','#FFF3F5','#FDECE5'],
+      ],
+      nightlife: [
+        ['rgba(142,108,201,0.42)','rgba(175,148,230,0.32)','rgba(220,195,245,0.22)','#F0EAF8','#FDE8F2'],
+        ['rgba(150,120,210,0.38)','rgba(185,160,235,0.28)','rgba(215,190,240,0.20)','#F3EEF9','#FDEAF3'],
+      ],
+      milestones: [
+        ['rgba(212,162,76,0.42)','rgba(240,195,120,0.32)','rgba(253,225,140,0.22)','#FFF8EA','#FFFAEE'],
+        ['rgba(220,170,85,0.38)','rgba(245,200,130,0.28)','rgba(255,230,150,0.20)','#FFF7E8','#FFFBF0'],
+      ],
+      culture: [
+        ['rgba(76,168,142,0.42)','rgba(120,210,185,0.32)','rgba(170,235,215,0.22)','#ECF8F3','#E5F5F0'],
+        ['rgba(85,175,150,0.38)','rgba(130,215,190,0.28)','rgba(180,240,220,0.20)','#EFF9F5','#E8F6F2'],
+      ]
+    };
+
+    const categorySymbols = {
+      travel: '✈',
+      romance: '♡',
+      nightlife: '☽',
+      milestones: '✦',
+      culture: '◈'
+    };
+
+    function seededRandom(seed, n) {
+      let x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function generateArtStyle(card) {
+      const id = card.id;
+      const paletteSet = artPalettes[card.category];
+      const palette = paletteSet[id % paletteSet.length];
+      const r = (n) => seededRandom(id, n);
+
+      return [
+        `radial-gradient(ellipse ${35 + r(1)*30}% ${35 + r(2)*30}% at ${15 + r(3)*55}% ${15 + r(4)*55}%, ${palette[0]} 0%, transparent 100%)`,
+        `radial-gradient(ellipse ${28 + r(5)*35}% ${28 + r(6)*35}% at ${35 + r(7)*45}% ${25 + r(8)*50}%, ${palette[1]} 0%, transparent 100%)`,
+        `radial-gradient(ellipse ${30 + r(9)*25}% ${30 + r(10)*25}% at ${55 + r(11)*35}% ${45 + r(12)*35}%, ${palette[2]} 0%, transparent 100%)`,
+        `linear-gradient(${110 + r(13)*80}deg, ${palette[3]}, ${palette[4]})`
+      ].join(', ');
+    }
+
+    // ===== CARD DATA =====
+    const ALL_CARDS = [
+      { id:1, category:'travel', title:'Dance until sunrise at Berghain', location:'Berlin, Germany',
+        description:'There\'s nothing quite like losing yourself on the dark dance floor of the world\'s most legendary club. No phones, no judgment — just music and freedom until the sun comes up.',
+        tip:'Go on a Sunday morning. Wear black. Leave your expectations at the door.' },
+      { id:2, category:'travel', title:'Watch the sunset from a rooftop bar in Tel Aviv', location:'Tel Aviv, Israel',
+        description:'The golden hour over the Mediterranean, a cocktail in hand, surrounded by one of the most vibrant queer communities in the world. Tel Aviv doesn\'t just welcome you — it celebrates you.',
+        tip:'Head to the Hilton Beach area — the community gathers there naturally.' },
+      { id:3, category:'travel', title:'Kiss someone at Barceloneta beach at midnight', location:'Barcelona, Spain',
+        description:'The warm Mediterranean air, the sound of waves, the glow of city lights behind you. Barcelona at midnight is a love letter to freedom.',
+        tip:'Bring a bottle of cava. The chiringuitos close but the beach stays alive.' },
+      { id:4, category:'travel', title:'Walk through the Castro', location:'San Francisco, USA',
+        description:'Walk the streets where Harvey Milk walked. See the rainbow crosswalks, the flags, the history painted into every corner. The Castro isn\'t just a neighborhood — it\'s a monument to courage.',
+        tip:'Visit the GLBT Historical Society Museum. The stories there will stay with you.' },
+      { id:5, category:'travel', title:'Sit beside the Oscar Wilde statue', location:'Dublin, Ireland',
+        description:'In Merrion Square, Oscar Wilde lounges on a rock with a knowing smile. Sit beside him. He would have loved knowing you were here, living freely.',
+        tip:'Read "De Profundis" before you go. The visit hits differently after.' },
+      { id:6, category:'travel', title:'Party during Pride in Amsterdam', location:'Amsterdam, Netherlands',
+        description:'The canal parade, the boat parties, the entire city wrapped in celebration. Amsterdam Pride isn\'t just a party — it\'s an entire city saying "you belong here."',
+        tip:'Book a canal-side spot early. The boat parade view from a bridge is magical.' },
+      { id:7, category:'travel', title:'Get lost in Le Marais', location:'Paris, France',
+        description:'Wander the cobblestone streets of Paris\'s most iconic queer neighborhood. Duck into vintage shops, sip espresso at sidewalk cafés, feel the romance in every detail.',
+        tip:'Rue des Archives is the heart of it. Go on a Sunday when the whole neighborhood strolls.' },
+      { id:8, category:'travel', title:'Experience a hammam in Istanbul', location:'Istanbul, Turkey',
+        description:'The steam, the ancient ritual, the beauty of a tradition that stretches back centuries. A hammam in Istanbul is sensory and spiritual in ways you don\'t expect.',
+        tip:'Try Kılıç Ali Paşa Hamamı — stunning architecture, respectful atmosphere.' },
+      { id:9, category:'travel', title:'Spend a summer week in Mykonos', location:'Mykonos, Greece',
+        description:'White-washed walls, turquoise water, and an island that has been a queer paradise for decades. Mykonos is where you go to feel the sun on your skin and the weight lift off your shoulders.',
+        tip:'Super Paradise Beach during the day, Elia Beach if you want something quieter.' },
+      { id:10, category:'travel', title:'Take a trip to Provincetown', location:'Cape Cod, USA',
+        description:'A tiny town at the tip of Cape Cod that has been a queer haven for over a century. Artists, writers, dreamers — they all found something here. You will too.',
+        tip:'Go during Bear Week or Carnival Week — or go off-season for the quiet magic.' },
+      { id:11, category:'travel', title:'See the Northern Lights with someone you love', location:'Tromsø, Norway',
+        description:'Standing under the aurora with someone who matters to you. The sky dancing in green and violet above you. Some experiences don\'t need words.',
+        tip:'September to March is aurora season. Go outside the city for darker skies.' },
+      { id:12, category:'travel', title:'Explore Shinjuku Ni-chōme at night', location:'Tokyo, Japan',
+        description:'The most densely packed queer neighborhood in the world — over 300 bars in just a few blocks. Tiny golden-lit rooms, each one a different world. Tokyo does intimacy like nowhere else.',
+        tip:'Most bars seat 8-12 people. That\'s the magic. You\'ll talk to everyone.' },
+      { id:13, category:'romance', title:'Have a picnic under cherry blossoms', location:'Anywhere they bloom',
+        description:'Spread a blanket under a canopy of pink. Bring bread, cheese, something sparkling. The blossoms only last two weeks — which is exactly why the moment matters so much.',
+        tip:'Japan, Washington D.C., or your nearest botanical garden. The petals falling are the whole point.' },
+      { id:14, category:'romance', title:'Write a love letter by hand', location:'Your quiet place',
+        description:'Not a text. Not an email. A real letter, on real paper, in your real handwriting. Let it be messy. Let it be honest. Someone will keep it forever.',
+        tip:'Don\'t overthink it. The imperfection is what makes it real.' },
+      { id:15, category:'romance', title:'Slow dance in your living room', location:'Home',
+        description:'No club, no crowd — just you and him and a song that means something. Hold each other and move slowly. This is the kind of intimacy nobody talks about enough.',
+        tip:'Put on something by Frank Ocean, Hozier, or Sufjan Stevens. Close your eyes.' },
+      { id:16, category:'romance', title:'Kiss in the rain and mean it', location:'Wherever it finds you',
+        description:'It\'s a cliché until it happens to you. Then it\'s just water and warmth and a moment where everything else disappears.',
+        tip:'Don\'t wait for a perfect storm. A light drizzle counts. All of it counts.' },
+      { id:17, category:'romance', title:'Watch a sunrise after staying up all night talking', location:'The edge of a new day',
+        description:'You\'ve been talking for hours. Or dancing. Or just being. And then the sky starts to change, and you realize you\'ve talked through the entire night. Those mornings rewrite your history.',
+        tip:'Find a spot facing east. A rooftop, a beach, a window. Welcome the light together.' },
+      { id:18, category:'romance', title:'Hold hands in public without looking around first', location:'A street that feels safe',
+        description:'That moment when you just reach over and take his hand — and you don\'t scan the crowd first. You just do it. It\'s small. It\'s everything.',
+        tip:'Start somewhere that feels safe. Then let the feeling grow.' },
+      { id:19, category:'romance', title:'Cook dinner together with wine and no recipe', location:'Your kitchen',
+        description:'Open a bottle. Put on music. Start with whatever\'s in the fridge and figure it out together. Burn something. Laugh about it. Eat it anyway.',
+        tip:'The goal is not the food. The goal is the flour on his nose.' },
+      { id:20, category:'romance', title:'Fall asleep on a rooftop under the stars', location:'Above the noise',
+        description:'Blankets, pillows, the open sky. The city humming below you while you drift off next to someone who makes the world feel smaller and bigger at the same time.',
+        tip:'Summer nights only. Bring more blankets than you think you need.' },
+      { id:21, category:'nightlife', title:'Go to a drag show and tip the queen', location:'Your nearest stage',
+        description:'Watch someone transform into art right in front of you. Cheer too loud. Tip generously. Drag performers are the backbone of queer culture — honor that.',
+        tip:'Sit in the front row. Yes, you might get called out. That\'s part of the magic.' },
+      { id:22, category:'nightlife', title:'Dance on a float during Pride', location:'Any Pride parade',
+        description:'The music, the crowd, the sun, the absolute joy of being seen and celebrated. Dancing on a Pride float is one of those "I\'m alive" moments.',
+        tip:'Contact local organizations — many welcome volunteers for their floats.' },
+      { id:23, category:'nightlife', title:'Sing a diva anthem at gay bar karaoke', location:'The nearest mic',
+        description:'Whitney. Mariah. Cher. Gaga. It doesn\'t matter if you can sing. It matters that you feel it. The whole bar will sing with you.',
+        tip:'Go with "I Will Always Love You" or "It\'s Raining Men." Go big or go home.' },
+      { id:24, category:'nightlife', title:'Experience a circuit party', location:'A city that knows how',
+        description:'Thousands of people, world-class DJs, lights that turn darkness into a cathedral. Circuit parties are overwhelming, beautiful, and unlike anything else.',
+        tip:'Wear comfortable shoes. Hydrate. Pace yourself. Let the music carry you.' },
+      { id:25, category:'nightlife', title:'Talk to every stranger at the bar', location:'Somewhere brand new',
+        description:'Walk into a bar where you know no one. By the end of the night, know everyone. Every queer bar has stories waiting to be told — you just have to ask.',
+        tip:'Buy someone a drink. Ask them what brought them here tonight.' },
+      { id:26, category:'nightlife', title:'Close down a bar on a random weeknight', location:'Your local spot',
+        description:'The best nights aren\'t planned. They\'re a Tuesday that turns into 2 AM with people you didn\'t expect to meet. Let a weeknight surprise you.',
+        tip:'Go alone or with one friend. Weeknights attract the regulars — the real ones.' },
+      { id:27, category:'nightlife', title:'Find a queer underground party', location:'Follow the whisper',
+        description:'The ones without flyers. The ones you hear about from a friend of a friend. Dark rooms, unexpected music, people who are there because they want to be free.',
+        tip:'Follow local queer collectives on social media. The invites come if you\'re looking.' },
+      { id:28, category:'milestones', title:'Come out to someone you love', location:'In your own time',
+        description:'There\'s no right way, no right time, no right words. There\'s only the moment you decide that being known is worth the risk. And it is. It always is.',
+        tip:'You don\'t owe this to anyone. Do it when YOU are ready, not when the world asks.' },
+      { id:29, category:'milestones', title:'March in your first Pride parade', location:'Any city, any year',
+        description:'The first time you walk in Pride — not watching, but marching — something shifts inside you. You\'re part of a river of people who fought so you could walk.',
+        tip:'Wear sunscreen. Bring water. Cry if you need to. Everyone understands.' },
+      { id:30, category:'milestones', title:'Mentor a younger queer person', location:'When they need you',
+        description:'Someone older helped you, or you wished someone had. Now it\'s your turn. A conversation, a listening ear, a "me too" — these things save lives.',
+        tip:'Look into local LGBTQ+ youth organizations. Or just be visibly, kindly yourself.' },
+      { id:31, category:'milestones', title:'Read a book that changes how you see yourself', location:'A quiet corner',
+        description:'There\'s a book out there that will crack you open. That will make you feel less alone. That will put words to things you\'ve felt but never said.',
+        tip:'Start with "Call Me by Your Name," "Giovanni\'s Room," or "On Earth We\'re Briefly Gorgeous."' },
+      { id:32, category:'milestones', title:'Create something that represents your identity', location:'Your canvas',
+        description:'A painting, a poem, a playlist, a photograph, a tattoo. Make something that says "this is who I am" without apology. Art is how we make the invisible visible.',
+        tip:'It doesn\'t have to be good. It has to be true.' },
+      { id:33, category:'milestones', title:'Host a chosen family dinner', location:'Your table',
+        description:'Gather the people who chose you and whom you chose back. Cook too much food. Open too much wine. Say the things you don\'t say enough. This is family.',
+        tip:'Make it a tradition. Monthly, yearly — whatever works. The table will grow.' },
+      { id:34, category:'milestones', title:'Travel solo to a city you\'ve never been', location:'Somewhere new',
+        description:'No itinerary, no companion, no safety net. Just you and a city full of strangers. Solo travel teaches you that you are enough company for yourself.',
+        tip:'Stay in a social hostel or go to a local queer bar the first night. You\'ll find your people.' },
+      { id:35, category:'milestones', title:'Say "I love you" and mean every syllable', location:'Face to face',
+        description:'Not over text. Not casually. Look someone in the eyes and say it like it\'s the truest thing you\'ve ever said. Because it is.',
+        tip:'Don\'t wait for the perfect moment. The moment you feel it IS the perfect moment.' },
+      { id:36, category:'culture', title:'Watch Paris Is Burning', location:'Your screen, your couch',
+        description:'The 1990 documentary that introduced the world to ball culture, voguing, and the houses that gave queer people of color a family. Essential, heartbreaking, triumphant viewing.',
+        tip:'Watch it once to learn. Watch it again to feel. Then watch "Pose" for the continuation.' },
+      { id:37, category:'culture', title:'Visit the Stonewall Inn', location:'New York City, USA',
+        description:'Stand where the uprising began. June 28, 1969 — the night queer people said "enough." The bar is still there. The fight continues. Your presence honors both.',
+        tip:'Go on a quiet afternoon. Order a drink. Read the plaques. Feel the weight of the place.' },
+      { id:38, category:'culture', title:'Read Giovanni\'s Room by James Baldwin', location:'Wherever you read best',
+        description:'Written in 1956, it remains one of the most beautiful and devastating explorations of desire, shame, and the cost of hiding. Baldwin wrote this for you.',
+        tip:'Read it in one sitting if you can. It\'s short. It\'s a punch to the chest.' },
+      { id:39, category:'culture', title:'See a queer theater production', location:'Any stage, any city',
+        description:'From "Angels in America" to a local drag show to an experimental one-person piece — queer theater is where we tell the stories the world isn\'t ready for.',
+        tip:'Check local fringe festivals. The most daring work often happens in the smallest rooms.' },
+      { id:40, category:'culture', title:'Visit the AIDS Memorial Quilt', location:'San Francisco / Touring',
+        description:'Each panel represents a life. Over 50,000 panels. The quilt is a reminder of everyone we\'ve lost and a demand that we never forget.',
+        tip:'Go slowly. Read the names. Some panels are funny. Some will break you. All of them matter.' },
+      { id:41, category:'culture', title:'Explore a queer bookshop', location:'Find one near you',
+        description:'Walk into a bookshop where every shelf reflects you. Pick up something you\'d never normally read. Queer bookshops are acts of resistance and love.',
+        tip:'Try Bureau of General Services—Queer Division in NYC, or Gay\'s The Word in London.' },
+      { id:42, category:'culture', title:'Binge the New Queer Cinema canon', location:'A weekend, a blanket',
+        description:'From "My Own Private Idaho" to "Moonlight," from "Carol" to "Happy Together" — these films mapped the queer experience when few others would. Watch them all.',
+        tip:'Start with Wong Kar-wai\'s "Happy Together." It will rearrange something in you.' },
+    ];
+
+    // ===== STATE =====
+    const STORAGE_KEY = 'qbl_state_v2';
+    let state = { deck: [], dreams: [], lived: [], later: [], hasSeenWelcome: false };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        deck: state.deck.map(c => c.id),
+        dreams: state.dreams.map(c => c.id),
+        lived: state.lived.map(c => c.id),
+        later: state.later.map(c => c.id),
+        hasSeenWelcome: state.hasSeenWelcome
+      }));
+    }
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          state.deck = (p.deck||[]).map(id => ALL_CARDS.find(c => c.id === id)).filter(Boolean);
+          state.dreams = (p.dreams||[]).map(id => ALL_CARDS.find(c => c.id === id)).filter(Boolean);
+          state.lived = (p.lived||[]).map(id => ALL_CARDS.find(c => c.id === id)).filter(Boolean);
+          state.later = (p.later||[]).map(id => ALL_CARDS.find(c => c.id === id)).filter(Boolean);
+          state.hasSeenWelcome = p.hasSeenWelcome || false;
+          const allAssigned = new Set([...state.deck,...state.dreams,...state.lived,...state.later].map(c=>c.id));
+          ALL_CARDS.forEach(card => { if (!allAssigned.has(card.id)) state.deck.push(card); });
+        } catch(e) { initFresh(); }
+      } else { initFresh(); }
+    }
+    function initFresh() {
+      state.deck = shuffle([...ALL_CARDS]);
+      state.dreams = []; state.lived = []; state.later = [];
+      state.hasSeenWelcome = false;
+    }
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ===== VIEWPORT =====
+    function setVH() { document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`); }
+    window.addEventListener('resize', setVH); setVH();
+
+    // ===== CATEGORY HELPERS =====
+    function catColor(c) {
+      return { travel:'var(--travel)', romance:'var(--romance)', nightlife:'var(--nightlife)', milestones:'var(--milestones)', culture:'var(--culture)' }[c];
+    }
+    function catSoft(c) {
+      return { travel:'var(--travel-soft)', romance:'var(--romance-soft)', nightlife:'var(--nightlife-soft)', milestones:'var(--milestones-soft)', culture:'var(--culture-soft)' }[c];
+    }
+    function catSofter(c) {
+      return { travel:'var(--travel-softer)', romance:'var(--romance-softer)', nightlife:'var(--nightlife-softer)', milestones:'var(--milestones-softer)', culture:'var(--culture-softer)' }[c];
+    }
+
+    // ===== RENDER =====
+    let isAnimating = false;
+
+    function renderDeck(animate = false) {
+      const stack = document.getElementById('card-stack');
+      const counter = document.getElementById('card-counter');
+      const hints = document.getElementById('swipe-hints');
+      stack.innerHTML = '';
+
+      if (state.deck.length === 0) {
+        counter.textContent = '';
+        hints.style.opacity = '0';
+        stack.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h3 class="empty-title">You've seen them all</h3>
+            <p class="empty-subtitle">New dreams coming soon.<br>Check your lists — your journey awaits.</p>
+          </div>`;
+        return;
+      }
+
+      counter.textContent = `${state.deck.length} card${state.deck.length !== 1 ? 's' : ''} remaining`;
+      hints.style.opacity = '1';
+
+      state.deck.slice(0, 3).forEach((card, i) => {
+        const w = document.createElement('div');
+        w.className = 'card-wrapper';
+        if (animate && i === 0) w.classList.add('deal-animation');
+        const artStyle = generateArtStyle(card);
+        const sym = categorySymbols[card.category];
+
+        w.innerHTML = `
+          <div class="card" style="--cat-color:${catColor(card.category)};--cat-soft:${catSoft(card.category)};--cat-softer:${catSofter(card.category)};">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-art">
+                  <div class="card-art-bg" style="background:${artStyle}"></div>
+                  <div class="card-art-symbol">${sym}</div>
+                </div>
+                <div class="card-text">
+                  <span class="card-tag"><span class="card-tag-dot"></span>${card.category}</span>
+                  <h2 class="card-title">${card.title}</h2>
+                  <span class="card-location">${card.location}</span>
+                  <span class="card-flip-hint">tap to flip →</span>
+                </div>
+              </div>
+              <div class="card-face card-back" style="background:${catSofter(card.category)}">
+                <span class="card-back-tag"><span class="card-tag-dot" style="background:${catColor(card.category)}"></span>${card.category}</span>
+                <h3 class="card-back-title">${card.title}</h3>
+                <p class="card-description">${card.description}</p>
+                <div class="card-divider"></div>
+                <p class="card-tip"><span class="card-tip-star">✦</span> ${card.tip}</p>
+                <span class="card-back-location">${card.location}</span>
+                <div class="card-back-actions">
+                  <button class="card-action-btn btn-skip" data-action="later">Later</button>
+                  <button class="card-action-btn btn-dream" data-action="dream">Dream ✦</button>
+                  <button class="card-action-btn btn-lived" data-action="lived">Lived It</button>
+                </div>
+              </div>
+            </div>
+            <div class="swipe-overlay swipe-overlay-dream">DREAM ✦</div>
+            <div class="swipe-overlay swipe-overlay-later">LATER</div>
+            <div class="swipe-overlay swipe-overlay-lived">LIVED IT ✓</div>
+          </div>`;
+        stack.appendChild(w);
+      });
+
+      setupCardInteraction(stack.querySelector('.card-wrapper:first-child'));
+    }
+
+    function renderDreams() {
+      const grid = document.getElementById('dreams-grid');
+      const count = document.getElementById('dreams-count');
+      count.innerHTML = `<span class="count">${state.dreams.length}</span> dream${state.dreams.length !== 1 ? 's' : ''} waiting for you`;
+
+      if (state.dreams.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">◇</div><h3 class="empty-title">No dreams yet</h3><p class="empty-subtitle">Swipe right on cards to add your dreams</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = state.dreams.map(card => {
+        const artStyle = generateArtStyle(card);
+        return `
+        <div class="dream-card" style="--cat-color:${catColor(card.category)}" data-id="${card.id}">
+          <div class="dream-card-art" style="background:${artStyle}"></div>
+          <div class="dream-card-body">
+            <span class="dream-card-tag">${card.category}</span>
+            <h3 class="dream-card-title">${card.title}</h3>
+            <span class="dream-card-location">${card.location}</span>
+            <div class="dream-card-actions">
+              <button class="dream-mini-btn complete" data-action="complete" data-id="${card.id}">Done ✓</button>
+              <button class="dream-mini-btn remove" data-action="remove" data-id="${card.id}">Skip</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.dream-mini-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = parseInt(btn.dataset.id);
+          if (btn.dataset.action === 'complete') {
+            moveCard(id, 'dreams', 'lived');
+            spawnParticles(btn.getBoundingClientRect());
+          } else {
+            moveCard(id, 'dreams', 'later');
+          }
+          renderAll(); saveState();
+        });
+      });
+      grid.querySelectorAll('.dream-card').forEach(c => {
+        c.addEventListener('click', e => {
+          if (e.target.closest('.dream-mini-btn')) return;
+          showModal(parseInt(c.dataset.id));
+        });
+      });
+    }
+
+    function renderLived() {
+      const grid = document.getElementById('lived-grid');
+      const count = document.getElementById('lived-count');
+      count.innerHTML = `<span class="count">${state.lived.length}</span> experience${state.lived.length !== 1 ? 's' : ''} lived`;
+
+      if (state.lived.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><div class="empty-icon">✓</div><h3 class="empty-title">Nothing yet</h3><p class="empty-subtitle">Swipe up on cards you've already experienced</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = state.lived.map(card => `
+        <div class="lived-card" style="--cat-color:${catColor(card.category)}" data-id="${card.id}">
+          <div class="lived-stamp"><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="lived-info">
+            <div class="lived-card-tag">${card.category}</div>
+            <h3 class="lived-card-title">${card.title}</h3>
+            <span class="lived-card-location">${card.location}</span>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.lived-card').forEach(c => {
+        c.addEventListener('click', () => showModal(parseInt(c.dataset.id)));
+      });
+    }
+
+    function renderLater() {
+      const list = document.getElementById('later-list');
+      const count = document.getElementById('later-count');
+      count.innerHTML = `<span class="count">${state.later.length}</span> card${state.later.length !== 1 ? 's' : ''} skipped`;
+
+      if (state.later.length === 0) {
+        list.innerHTML = `<div class="empty-state"><div class="empty-icon">↺</div><h3 class="empty-title">Nothing skipped</h3><p class="empty-subtitle">Cards you skip will appear here</p></div>`;
+        return;
+      }
+
+      list.innerHTML = state.later.map(card => `
+        <div class="later-item" style="--cat-color:${catColor(card.category)}">
+          <div class="later-item-dot"></div>
+          <span class="later-item-title">${card.title}</span>
+          <button class="later-item-btn" data-id="${card.id}">Restore</button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.later-item-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          moveCard(parseInt(btn.dataset.id), 'later', 'deck');
+          renderAll(); saveState();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderDeck(); renderDreams(); renderLived(); renderLater(); updateBadges();
+    }
+
+    function moveCard(id, from, to) {
+      const idx = state[from].findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const card = state[from].splice(idx, 1)[0];
+      if (to === 'deck') {
+        const pos = Math.floor(Math.random() * state.deck.length) + 1;
+        state.deck.splice(Math.min(pos, state.deck.length), 0, card);
+      } else { state[to].push(card); }
+    }
+
+    function updateBadges() {
+      document.getElementById('dreams-badge').classList.toggle('visible', state.dreams.length > 0);
+      document.getElementById('lived-badge').classList.toggle('visible', state.lived.length > 0);
+    }
+
+    // ===== CARD INTERACTION =====
+    function setupCardInteraction(wrapper) {
+      if (!wrapper) return;
+      const cardEl = wrapper.querySelector('.card');
+      const inner = wrapper.querySelector('.card-inner');
+      const ovD = wrapper.querySelector('.swipe-overlay-dream');
+      const ovL = wrapper.querySelector('.swipe-overlay-later');
+      const ovV = wrapper.querySelector('.swipe-overlay-lived');
+
+      let startX=0, startY=0, startTime=0, curX=0, curY=0, dragging=false, flipped=false, pid=null;
+
+      function down(e) {
+        if (isAnimating) return;
+        if (e.target.closest('.card-action-btn')) return;
+        pid = e.pointerId;
+        startX = e.clientX; startY = e.clientY;
+        curX = 0; curY = 0;
+        startTime = Date.now();
+        dragging = false;
+        cardEl.style.transition = 'none';
+        wrapper.setPointerCapture(e.pointerId);
+      }
+
+      function move(e) {
+        if (pid === null || e.pointerId !== pid) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.sqrt(dx*dx + dy*dy) > 8) dragging = true;
+        if (!dragging) return;
+        curX = dx; curY = Math.min(dy, 10);
+        const rot = curX * 0.07;
+        cardEl.style.transform = `translate(${curX}px, ${curY}px) rotate(${rot}deg)`;
+
+        const rP = Math.min(Math.max(curX/100, 0), 1);
+        const lP = Math.min(Math.max(-curX/100, 0), 1);
+        const uP = Math.min(Math.max(-curY/60, 0), 1);
+
+        if (rP > lP && rP > uP) { ovD.style.opacity=rP; ovL.style.opacity=0; ovV.style.opacity=0; }
+        else if (lP > rP && lP > uP) { ovD.style.opacity=0; ovL.style.opacity=lP; ovV.style.opacity=0; }
+        else if (uP > 0.1) { ovD.style.opacity=0; ovL.style.opacity=0; ovV.style.opacity=uP; }
+        else { ovD.style.opacity=0; ovL.style.opacity=0; ovV.style.opacity=0; }
+      }
+
+      function up(e) {
+        if (pid === null || e.pointerId !== pid) return;
+        pid = null;
+        if (!dragging && (Date.now()-startTime) < 300) {
+          cardEl.style.transition = ''; cardEl.style.transform = '';
+          flipped = !flipped;
+          inner.classList.toggle('flipped', flipped);
+          return;
+        }
+        const TX=90, TY=-55;
+        if (curX > TX) completeSwipe('dream', wrapper, cardEl);
+        else if (curX < -TX) completeSwipe('later', wrapper, cardEl);
+        else if (curY < TY) completeSwipe('lived', wrapper, cardEl);
+        else {
+          cardEl.style.transition = 'transform 0.45s cubic-bezier(0.175,0.885,0.32,1.275)';
+          cardEl.style.transform = '';
+          ovD.style.opacity=0; ovL.style.opacity=0; ovV.style.opacity=0;
+        }
+      }
+
+      wrapper.querySelectorAll('.card-action-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          completeSwipe(btn.dataset.action, wrapper, cardEl);
+        });
+      });
+
+      wrapper.addEventListener('pointerdown', down);
+      wrapper.addEventListener('pointermove', move);
+      wrapper.addEventListener('pointerup', up);
+      wrapper.addEventListener('pointercancel', up);
+      wrapper.style.touchAction = 'none';
+    }
+
+    function completeSwipe(dir, wrapper, cardEl) {
+      if (isAnimating) return;
+      isAnimating = true;
+      const card = state.deck[0];
+      if (!card) { isAnimating = false; return; }
+
+      let tx, ty, rot;
+      if (dir === 'dream') { tx = window.innerWidth; ty = -30; rot = 16; }
+      else if (dir === 'later') { tx = -window.innerWidth; ty = -30; rot = -16; }
+      else { tx = 0; ty = -window.innerHeight; rot = 0; spawnParticles(cardEl.getBoundingClientRect()); }
+
+      cardEl.style.transition = 'transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease';
+      cardEl.style.transform = `translate(${tx}px,${ty}px) rotate(${rot}deg)`;
+      cardEl.style.opacity = '0';
+      wrapper.querySelectorAll('.swipe-overlay').forEach(o => o.style.opacity = 0);
+
+      setTimeout(() => {
+        state.deck.shift();
+        if (dir === 'dream') state.dreams.push(card);
+        else if (dir === 'later') state.later.push(card);
+        else state.lived.push(card);
+        saveState(); renderAll();
+        renderDeck(true);
+        isAnimating = false;
+      }, 400);
+    }
+
+    // ===== PARTICLES =====
+    const particleColors = ['#D96A4B','#D4A24C','#D4728A','#6EAE8A','#8E6CC9','#4A8EC9'];
+    function spawnParticles(rect) {
+      const ct = document.getElementById('particles-container');
+      const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 4 + Math.random()*6;
+        const dx = (Math.random()-0.5)*220;
+        const dy = -(70 + Math.random()*280);
+        const dur = 500 + Math.random()*800;
+        const del = Math.random()*200;
+        const color = particleColors[Math.floor(Math.random()*particleColors.length)];
+        p.style.cssText = `
+          width:${size}px; height:${size}px; background:${color};
+          left:${cx + (Math.random()-0.5)*rect.width*0.5}px;
+          top:${cy + (Math.random()-0.5)*rect.height*0.3}px;
+          --dx:${dx}px; --dy:${dy}px; --duration:${dur}ms; --delay:${del}ms;
+          opacity:${0.6+Math.random()*0.4};
+        `;
+        ct.appendChild(p);
+        setTimeout(() => p.remove(), dur + del + 100);
+      }
+    }
+
+    // ===== MODAL =====
+    function showModal(id) {
+      const card = ALL_CARDS.find(c => c.id === id);
+      if (!card) return;
+      const ov = document.getElementById('modal-overlay');
+      const ct = document.getElementById('modal-content');
+      document.getElementById('modal-card').style.background = catSofter(card.category);
+      ct.innerHTML = `
+        <span class="card-back-tag" style="--cat-color:${catColor(card.category)}"><span class="card-tag-dot" style="background:${catColor(card.category)}"></span>${card.category}</span>
+        <h3 class="card-back-title">${card.title}</h3>
+        <p class="card-description">${card.description}</p>
+        <div class="card-divider"></div>
+        <p class="card-tip"><span class="card-tip-star">✦</span> ${card.tip}</p>
+        <span class="card-back-location" style="display:block;margin-top:14px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-tertiary)">${card.location}</span>
+      `;
+      ov.classList.add('active');
+    }
+    function hideModal() { document.getElementById('modal-overlay').classList.remove('active'); }
+    document.getElementById('modal-close').addEventListener('click', hideModal);
+    document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) hideModal(); });
+
+    // ===== TABS =====
+    let currentView = 'deck-view';
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const v = tab.dataset.view;
+        if (v === currentView) return;
+        currentView = v;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+        document.getElementById(v).classList.add('active');
+      });
+    });
+
+    // ===== WELCOME =====
+    function handleWelcome() {
+      const el = document.getElementById('welcome');
+      if (state.hasSeenWelcome) {
+        el.classList.add('hidden');
+        setTimeout(() => el.remove(), 700);
+        return;
+      }
+      document.getElementById('welcome-btn').addEventListener('click', () => {
+        state.hasSeenWelcome = true; saveState();
+        el.classList.add('hidden');
+        setTimeout(() => { el.remove(); dealAnimation(); }, 700);
+      });
+    }
+
+    function dealAnimation() {
+      const ws = document.querySelectorAll('#card-stack .card-wrapper');
+      ws.forEach((w, i) => {
+        w.style.opacity = '0';
+        w.style.animation = `deal-in 0.5s ${i*120}ms cubic-bezier(0.34,1.56,0.64,1) both`;
+      });
+    }
+
+    // ===== KEYBOARD =====
+    document.addEventListener('keydown', e => {
+      if (currentView !== 'deck-view' || isAnimating || !state.deck.length) return;
+      const w = document.querySelector('#card-stack .card-wrapper:first-child');
+      const c = w?.querySelector('.card');
+      if (!w || !c) return;
+      if (e.key==='ArrowRight') completeSwipe('dream',w,c);
+      else if (e.key==='ArrowLeft') completeSwipe('later',w,c);
+      else if (e.key==='ArrowUp') completeSwipe('lived',w,c);
+      else if (e.key===' '||e.key==='Enter') { e.preventDefault(); w.querySelector('.card-inner').classList.toggle('flipped'); }
+    });
+
+    // ===== INIT =====
+    function init() {
+      loadState();
+      renderAll();
+      renderDeck();
+      handleWelcome();
+      if (state.hasSeenWelcome) setTimeout(dealAnimation, 100);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>
